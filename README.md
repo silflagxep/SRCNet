@@ -143,9 +143,8 @@ of frame probabilities.
 ## Citation
 
 ```bibtex
-@unpublished{fu2026srcnet,
+@unpublished{srcnet2026,
   title  = {SRCNet: Self-Referenced Response Cooperation for Cross-Generator Face Forgery Detection},
-  author = {Fu, Xiangpeng and Yang, Wenzhong and Wei, Fuyuan and Liu, Danyang and Yin, Yabo and Xu, Shuying and Han, Ziyu and Zhang, Teng},
   year   = {2026},
   note   = {Manuscript}
 }
