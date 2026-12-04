@@ -1,6 +1,13 @@
+<div align="center">
+
 # SRCNet
 
 **Self-Referenced Response Cooperation for Cross-Generator Face Forgery Detection**
+
+![Python](https://img.shields.io/badge/Python-3.11--3.12-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-ee4c2c)
+
+</div>
 
 ## Overview
 
@@ -34,7 +41,7 @@ Use Python 3.11–3.12 with a PyTorch installation compatible with your CUDA
 driver. By default, CLIP encoding runs in BF16 on CUDA while the VAE, regional
 projection and cross-depth readout run in FP32.
 
-```sh
+```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -65,27 +72,19 @@ manifests/
   cross_generator_test.csv
 ```
 
-Training CSVs require columns `path,sample_id,label,video_id,mechanism`, with
-authentic samples labeled `0` and forgeries `1`. Use `Deepfakes`, `Face2Face`,
-`FaceSwap` and `NeuralTextures` as mechanism names for FF++ fake training rows,
-and keep original videos and their corresponding manipulations in the same
-train/validation/test split.
+**Manifest CSV columns:**
 
-Validation and evaluation CSVs add `group,unit_id,unit_type`. Use
-`FFPP_source_validation` as the group name for source video validation. For
-video test groups, assign a shared `unit_id` to frames from the same video
-(up to 32 uniformly sampled frames per video) and set `unit_type` to `video`.
-For image test groups, assign one `unit_id` per image and set `unit_type` to
-`image`. Standard group names for built-in aggregate metrics are
-`FFPP_test_<mechanism>`, `CDFv2_core` and `<generator>_<FF|CDF>`, where
-`<generator>` is one of `StyleGAN2`, `StyleGAN3`, `StyleGANXL`, `sd2.1`,
-`PixArt`, `DiT` and `SiT`.
+- **Training CSV:** `path`, `sample_id`, `label` (`0` = authentic, `1` = forgery), `video_id`, and `mechanism` (`Deepfakes`, `Face2Face`, `FaceSwap`, or `NeuralTextures`). Keep original videos and their corresponding manipulations in the same train/validation/test split.
+- **Validation and evaluation CSV:** Add `group`, `unit_id`, and `unit_type`. Use `FFPP_source_validation` for source video validation.
+- **Video groups:** Assign a shared `unit_id` to frames from the same video, use up to 32 uniformly sampled frames per video, and set `unit_type` to `video`.
+- **Image groups:** Assign one `unit_id` per image and set `unit_type` to `image`.
+- **Group names:** Use `FFPP_test_<mechanism>`, `CDFv2_core`, and `<generator>_<FF|CDF>` for built-in aggregate metrics. The generator is one of `StyleGAN2`, `StyleGAN3`, `StyleGANXL`, `sd2.1`, `PixArt`, `DiT`, and `SiT`.
 
 ## Training and evaluation
 
 ### 1. Train the static detector
 
-```sh
+```bash
 python train.py --stage sar --config configs/srcnet_default.yaml --data_root data \
   --train-manifest manifests/ffpp_train.csv --val-manifest manifests/ffpp_val.csv \
   --output-dir outputs/sar
@@ -97,7 +96,7 @@ mean class-wise AP on the FF++ validation videos.
 
 ### 2. Build the offline reconstruction pool
 
-```sh
+```bash
 python train.py --stage pool --config configs/srcnet_default.yaml --data_root data \
   --train-manifest manifests/ffpp_train.csv --output-dir outputs/reconstruction_pool
 ```
@@ -109,7 +108,7 @@ labels for Stage 2 readout training.
 
 ### 3. Train the cross-depth readout
 
-```sh
+```bash
 python train.py --stage cdrc --config configs/srcnet_default.yaml --data_root data \
   --train-manifest manifests/ffpp_train.csv --val-manifest manifests/ffpp_val.csv \
   --sar-checkpoint outputs/sar/sar.pt \
@@ -129,7 +128,7 @@ validation video macro AP improves over the static detector).
 
 ### 4. Evaluate
 
-```sh
+```bash
 python test.py --config configs/srcnet_default.yaml --data_root data \
   --checkpoint outputs/srcnet/srcnet.pt \
   --manifest manifests/cross_generator_test.csv --output-dir outputs/eval
@@ -140,6 +139,17 @@ AP, interpolated EER and interpolated TPR@5%FPR along with unweighted group
 averages (`FFPP_4_equal`, `FF_domain`, `CDF_domain`, `GAN6`, `Diffusion8`,
 `generation14`, `DiT_SiT4` and `three_task`). Video scores are the FP32 mean
 of frame probabilities.
+
+## Citation
+
+```bibtex
+@unpublished{fu2026srcnet,
+  title  = {SRCNet: Self-Referenced Response Cooperation for Cross-Generator Face Forgery Detection},
+  author = {Fu, Xiangpeng and Yang, Wenzhong and Wei, Fuyuan and Liu, Danyang and Yin, Yabo and Xu, Shuying and Han, Ziyu and Zhang, Teng},
+  year   = {2026},
+  note   = {Manuscript}
+}
+```
 
 ## Acknowledgments
 
