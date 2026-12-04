@@ -4,6 +4,8 @@
 
 ## Overview
 
+[![SRCNet architecture](figures/Figure2.png)](figures/Figure2.pdf)
+
 SRCNet detects locally manipulated and fully synthesized faces from
 FaceForensics++ training data. The **Shared Authenticity Representation** adapts
 the visual LayerNorms and a linear authenticity head on CLIP ViT-L/14. The
