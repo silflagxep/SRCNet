@@ -1,0 +1,28 @@
+model:
+  clip_model: openai/clip-vit-large-patch14
+  vae_model: stabilityai/sd-vae-ft-mse
+  local_files_only: false
+  response_scale: 32
+  jpeg_quality: 85
+  encoder_precision: bf16
+  encoder_batch_size: 32
+  vae_batch_size: 8
+
+stage1:
+  epochs: 30
+  batch_size: 128
+  learning_rate: 0.0003
+  minimum_learning_rate: 0.00001
+  warmup_epochs: 1
+  cycle_epochs: 10
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  workers: 12
+
+stage2:
+  updates: 896
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  epsilon: 0.00000001
+  pool_size: 2048

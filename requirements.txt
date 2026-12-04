@@ -1,0 +1,9 @@
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.56.2
+diffusers==0.35.2
+safetensors>=0.4.5
+numpy>=1.26,<3
+Pillow>=10,<13
+PyYAML>=6,<7
+scikit-learn>=1.4,<2
